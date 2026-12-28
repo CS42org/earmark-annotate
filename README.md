@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/CS42org/earmark-annotate/releases/latest/download/Earmark-Annotate-Windows.zip"><img src="assets/button-download.webp" height="60" alt="Download for Windows"></a>
-  <a href="assets/earmark-annotate.mp4"><img src="assets/button-video.webp" height="60" alt="Watch the video"></a>
+  <a href="docs/VIDEO.md"><img src="assets/button-video.webp" height="60" alt="Watch the video"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 <br>
 
 <p align="center">
-  <a href="assets/earmark-annotate.mp4"><img src="assets/preview.webp" width="100%" alt="A short silent film of the app: one click outlines a cat, a box is drawn around the moon, copies are made with their labels, and a recording is split, given speakers and written down."></a><br>
+  <a href="docs/VIDEO.md"><img src="assets/preview.webp" width="100%" alt="A short silent film of the app: one click outlines a cat, a box is drawn around the moon, copies are made with their labels, and a recording is split, given speakers and written down."></a><br>
   <sub>Parts of the video. The whole one takes 83 seconds, has captions and no sound.</sub>
 </p>
 
