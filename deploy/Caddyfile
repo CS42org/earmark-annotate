@@ -1,0 +1,7 @@
+# Caddy gets and renews the HTTPS certificate by itself, and sends http:// to https://.
+{$DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	header -Server
+	reverse_proxy app:4242
+}

@@ -1,0 +1,9 @@
+*
+!server/apm
+!server/requirements.txt
+!server/requirements-smart.txt
+!web
+server/apm/web
+**/__pycache__
+**/node_modules
+**/dist

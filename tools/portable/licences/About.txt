@@ -1,0 +1,52 @@
+EARMARK ANNOTATE {version}: LICENCES
+
+The app itself is free software under the MIT licence. Its source code is at
+https://github.com/CS42org/earmark-annotate
+
+This folder also holds work by other people. Each part keeps its own licence.
+The full texts are in app\licences, and beside each package in
+app\python\Lib\site-packages (the folders that end in .dist-info).
+
+
+VIDEO AND SOUND FILES: GPL AND LGPL
+
+The files in site-packages\av.libs open images and sound. They were built by
+the PyAV project and are used here unchanged. Two of them, x264 and x265, are
+under the GNU General Public License, version 2 or later. FFmpeg is under the
+GNU Lesser General Public License, version 3 or later. This download as a whole
+is therefore offered under the GNU General Public License, version 3. You may
+copy, change and share it under those terms. The source code of these parts:
+
+  FFmpeg 9.1  https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+  x264        https://code.videolan.org/videolan/x264/-/archive/0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee/x264-0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee.tar.bz2
+  x265 4.3    https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz
+  The scripts and changes used to build them, and the other parts:
+              https://github.com/PyAV-Org/pyav-ffmpeg/tree/9.1-2
+
+If one of these links stops working, write to hello@cs42.org.
+
+libsndfile, which reads and writes sound files, is under the LGPL, version 2.1
+or later. Its source code is at https://github.com/libsndfile/libsndfile, and
+site-packages\licensing\license_notes.md lists the parts inside it.
+
+
+AI MODELS
+
+  Smart select   SAM 2.1 small by Meta, Apache 2.0, in the ONNX format
+                 https://huggingface.co/onnx-community/sam2.1-hiera-small-ONNX
+  Transcription  Whisper small by OpenAI, MIT, converted by Systran
+                 https://huggingface.co/Systran/faster-whisper-small
+
+
+PYTHON AND WINDOWS PARTS
+
+  Python {python}, Python Software Foundation License
+  https://www.python.org, text in app\python\LICENSE.txt
+  Microsoft Visual C++ runtime files, which Microsoft allows apps to include
+  Inter, the typeface, SIL Open Font License 1.1
+  React and React Router, MIT, texts in app\server\apm\web\licences.txt
+
+
+PACKAGES
+
+{packages}

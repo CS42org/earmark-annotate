@@ -1,0 +1,82 @@
+# Earmark Annotate on a server. How to use it: docs/VPS.md
+name: earmark
+
+x-app: &app
+  image: earmark-annotate
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &settings
+    APM_DATABASE_URL: postgresql+psycopg://apm:${POSTGRES_PASSWORD:?Run deploy/setup.sh first}@db/apm
+    APM_ALLOWED_HOSTS: ${DOMAIN:?Run deploy/setup.sh first},127.0.0.1
+    APM_SETUP_CODE: ${APM_SETUP_CODE:?Run deploy/setup.sh first}
+
+services:
+  app:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        SMART: ${SMART:-1}
+    volumes:
+      - files:/data
+      - secret:/secret
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:4242/api/health', timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      start_period: 30s
+    networks: [inside, outside]
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: apm
+      POSTGRES_DB: apm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "apm", "-d", "apm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [inside]
+
+  backup:
+    <<: *app
+    command: ["python", "-m", "apm.backup", "daily", "/backups", "--keep", "14", "--at", "3"]
+    volumes:
+      - files:/data
+      - ./backups:/backups
+    depends_on:
+      app: { condition: service_healthy }
+    networks: [inside]
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on: [app]
+    networks: [outside]
+
+volumes:
+  files:
+  secret:
+  database:
+  certificates:
+
+networks:
+  inside: { internal: true }
+  outside:

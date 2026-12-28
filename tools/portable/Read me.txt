@@ -1,0 +1,36 @@
+EARMARK ANNOTATE, PORTABLE
+
+START    Double-click "Earmark Annotate". It opens in your browser.
+         Keep the small window open while you work.
+STOP     Press Stop in the small window, or close it.
+
+Nothing has to be installed, and it works without the internet.
+It needs Windows 10 or 11, 64-bit.
+
+MOVE IT
+  Press Stop first. Then copy or move the whole folder, for example to
+  a USB drive or another computer. Your projects go with it.
+  Do not take only the exe: it needs the folders beside it.
+
+YOUR WORK
+  Everything you load and label is in the "data" folder. Anyone who has
+  the folder can read your files, so look after a USB drive.
+  Do not keep the folder in Google Drive, OneDrive or Dropbox while you
+  use the app. They can lock or damage the database.
+
+MAKE A BACKUP
+  Press Stop, then copy the "data" folder somewhere safe.
+
+PUT A BACKUP BACK
+  Press Stop. Rename "data" to "data old". Copy your backup here and
+  name it "data". Start the app again.
+
+IF WINDOWS SAYS "WINDOWS PROTECTED YOUR PC"
+  This can appear when the folder came through a download or an email,
+  because the program is not signed by a company. Press "More info",
+  then "Run anyway", but only if you got it from someone you trust.
+
+FOLDERS
+  app      the program (do not change it)
+  models   Smart select and transcription
+  data     your work (appears after the first start)

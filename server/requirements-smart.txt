@@ -1,0 +1,3 @@
+# Only needed for Smart select and Transcribe
+onnxruntime>=1.32
+faster-whisper>=1.2.1

@@ -1,0 +1,21 @@
+# Only for one computer
+/tools/home.txt
+/.home/
+/.claude/
+/docs/This computer.md
+/docs/PLAN.md
+/docs/images-demo.mp4
+/docs/portable-window.png
+/design/
+
+# Made by the tools
+/server/apm/web/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.pytest_cache/
+
+# Passwords and backups of a server
+/deploy/.env
+/deploy/backups/

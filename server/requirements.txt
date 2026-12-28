@@ -1,0 +1,13 @@
+fastapi>=0.169,<1
+uvicorn>=0.58,<1
+python-multipart>=0.0.37
+sqlalchemy>=2.1.10,<3
+pillow>=13,<14
+numpy>=2.5,<3
+scipy>=1.18,<2
+av>=19,<20
+soundfile>=0.14
+cryptography>=51
+httpx>=0.29
+anthropic>=2.25,<3
+psycopg[binary]>=3.3; sys_platform == "linux"
